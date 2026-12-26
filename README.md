@@ -226,6 +226,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. This is version 0.1.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/turbidity_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What is different from the hand wiring**
 
 - **It takes either probe.** The step-up converter always makes 12 V, and a small regulator (78L05) makes 5 V from that for the muddy probe. There is no screw to turn. The two sockets have a different number of pins, so the plugs cannot be swapped.
