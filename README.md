@@ -2,8 +2,10 @@
 
 A small solar box with a probe on a cable that you can print and build yourself. It tells you **how cloudy the water is and how warm**, and warns when it stays too cloudy. It sends by LoRa to a [receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
-> [!IMPORTANT]
-> This is a proof of concept with no certificate of any kind. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, sealed or put in water yet. Have someone qualified check the design, the wiring and the fitting before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+>
+> It has no certificate of any kind.
 
 **Who it is for:** fish and shrimp farms, irrigation and storage ponds, water and wastewater works, building sites and quarries with settling ponds, food plants that watch their rinse water, and people who watch a stream or lake.
 
