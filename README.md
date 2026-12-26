@@ -47,6 +47,10 @@ flowchart LR
 
 The pictures are drawn from the 3D model, with the pole and the cable shown short. They show the [circuit board](#circuit-board); a hand-wired unit has the two radio boards stacked and loose parts instead. Small details on the bought parts are simplified. Sellers do not give the size of the cheap probe, so its shape is our estimate.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## Which probe for which water
 
 Look at the water first. **100 NTU is about a glass of water with a few drops of milk. At 1000 NTU you no longer see your hand a few centimetres down.** These are rough pictures, not a measurement.
@@ -215,9 +219,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [further up, beside the other pictures of the product](#how-it-fits-together).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
