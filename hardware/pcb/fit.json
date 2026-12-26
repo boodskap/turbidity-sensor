@@ -1,0 +1,53 @@
+{
+ "case": "../turbidity_sensor.step",
+ "z": 19.85,
+ "ignore": [
+  "Our own board from hardware/pcb",
+  "XIAO nRF52840",
+  "LoRa radio board",
+  "Plug socket",
+  "Screw terminal",
+  "Circuit board"
+ ],
+ "add": [
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    15.5,
+    17.35
+   ]
+  },
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    -15.5,
+    17.35
+   ]
+  },
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    -31,
+    15.5,
+    17.35
+   ]
+  }
+ ]
+}

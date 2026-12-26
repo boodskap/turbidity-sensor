@@ -1,0 +1,43 @@
+partdown 3
+part "Probe holder" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#4f7fae"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param tall = 50 mm in 40..70 mm "Height"
+  param width = 48 mm in 44..60 mm "Width"
+  param reach = 47 mm in 40..80 mm "Point of one V to the point of the other"
+  let mouth = 17 mm
+  let web = 11 mm
+
+  // Two blocks, one with a V for the pole and one with a V for the probe, joined by a thick web.
+  // why: the arm keeps the probe 5 cm away from the pole, because light thrown back by it would count as dirt
+  sketch plan on xy {
+    pole_block = rect(width, mouth + web, center: [0, (mouth - web) / 2], corner: 3 mm)
+    probe_block = rect(width, mouth + web, center: [0, -reach - (mouth - web) / 2], corner: 3 mm)
+    arm = rect(18 mm, reach, center: [0, -reach / 2])
+    outline = pole_block + probe_block + arm
+  }
+  body = extrude(plan, tall)
+  // The arm's corners, where a push on the probe bends it most
+  sketch gusset_plan on xy {
+    a = polygon([[-20 mm, -web + 1 mm], [20 mm, -web + 1 mm], [8 mm, -reach / 2], [-8 mm, -reach / 2]])
+    b = polygon([[-20 mm, -reach + web - 1 mm], [20 mm, -reach + web - 1 mm], [8 mm, -reach / 2], [-8 mm, -reach / 2]])
+  }
+  gussets = extrude(gusset_plan, tall)
+  // V for a pole from 15 to 34 mm, and V for a probe from 25 to 42 mm
+  sketch vee_plan on xy {
+    pole_vee = polygon([[0, 0], [22 mm, 22 mm], [-22 mm, 22 mm]])
+    probe_vee = polygon([[0, -reach], [22 mm, -reach - 22 mm], [-22 mm, -reach - 22 mm]])
+  }
+  vees = cut(vee_plan)
+  // Tunnels for two cable ties round the pole and two round the probe, up to 7.5 mm wide
+  sketch tie_plan on yz {
+    ties = repeat(rect(3 mm, 8.4 mm), at: [[-5 mm, 11 mm], [-5 mm, tall - 11 mm], [-reach + 5 mm, 11 mm], [-reach + 5 mm, tall - 11 mm]])
+  }
+  tie_tunnels = cut(tie_plan)
+
+  frame pole_line = place(origin: [0, 0, tall / 2], z: [0, 1, 0], x: [0, 0, 1])
+  frame probe_vee_at = place(origin: [0, -reach, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -5 mm, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,51 @@
+{
+ "model": "model.json", "out": "out",
+ "looks": {"tray": "teal", "shelf": "blue", "holder": "blue", "cup": "dark", "panel": "solar_panel", "battery": "lipo", "radio": "pcb_black", "lora": "pcb_black", "board": "pcb", "*_plug": "cream", "heat_switch": "cream", "gland": "dark", "head_gland": "dark", "cable": "black", "pole": "steel", "head_pipe": "pvc", "head_cap": "pvc", "adapter": "pcb", "muddy_probe": "black", "clean_probe": "steel"},
+ "cutaway": {
+  "hide": ["clean_probe"],
+  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "shelf", "panel", "gland", "holder", "head_pipe", "cup", "head_cap", "head_gland", "water"],
+  "plane": {"axis": "x", "at": 0, "remove": "-"},
+  "view": [-1, -0.45, 0.22],
+  "scene": [{"name": "water", "box": [150, 190, 110], "at": [0, 0, -345], "look": "water"}],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery"],
+   "hood": ["Printed hood", "sheds rain"],
+   "board": ["Circuit board", "feeds the probe"],
+   "battery": ["LiPo battery", "under the tray"],
+   "shelf": ["Shelf", "on the pole"],
+   "cable": ["Cable", "up to 5 m"],
+   "pole": ["Pole", "cable ties at each holder"],
+   "head_cap": ["Cap with gland", "cemented on and sealed"],
+   "adapter": ["Probe's own board", "stays dry in the pipe"],
+   "holder": ["Printed holder", "keeps it 5 cm off the pole"],
+   "muddy_probe": ["Probe for muddy water", "light through the water"],
+   "cup": ["Printed cup", "holds the epoxy"]
+  }
+ },
+ "exploded": {
+  "hide": ["pole", "cable"],
+  "view": [0.6, -1, 0.4],
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["radio", "lora"], ["battery_plug", "solar_plug", "heat_plug", "muddy_plug", "clean_plug"], "board", "tray", ["battery", "heat_switch"], "base", "shelf", "gland", "head_gland", "head_cap", "head_pipe", "adapter", ["holder", "clean_probe"], "muddy_probe", "cup"],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed"],
+   "hood": ["Hood", "printed"],
+   "radio": ["XIAO nRF52840", "runs the program", "r"],
+   "lora": ["LoRa radio", "Wio-SX1262, same kit", "l"],
+   "board": ["Circuit board", "hardware/pcb", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "shelf": ["Shelf", "printed"],
+   "gland": ["Cable gland", "PG9, with its nut"],
+   "head_cap": ["Cap and second gland", "for 40 mm uPVC pipe"],
+   "head_pipe": ["Pipe, 100 mm", "40 mm uPVC"],
+   "adapter": ["Probe's own board", "comes with the probe"],
+   "holder": ["Probe holder", "printed", "l"],
+   "clean_probe": ["Or: clean-water probe", "RS485, 1000 NTU", "r"],
+   "muddy_probe": ["Probe for muddy water", "SEN0189 type"],
+   "cup": ["Probe cup", "printed in black"]
+  }
+ }
+}

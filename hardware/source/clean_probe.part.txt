@@ -1,0 +1,17 @@
+partdown 3
+part "Probe for clean water" {
+  bought
+  designation "Renke RS-ZD-N01-1, 0 to 1000 NTU, RS485, or DFRobot SEN0710"
+  mass 250 g
+  color "#22262a"
+  // Sizes from the maker's manual 1.8, page 4. rough: the plug on top
+  sketch plan on xy { body = circle(d: 30 mm) }
+  body = extrude(plan, 119 mm)
+  sketch thread_plan on body.top { thread = circle(d: 26.5 mm) }
+  thread = extrude(thread_plan, 15 mm)
+  sketch plug_plan on thread.top { plug = circle(d: 20 mm) }
+  plug = extrude(plug_plan, 34 mm)
+  sketch window_plan on body.bottom { windows = repeat(circle(d: 6 mm), at: [[-5 mm, 0], [5 mm, 0]]) }
+  windows = cut(window_plan, depth: 1 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

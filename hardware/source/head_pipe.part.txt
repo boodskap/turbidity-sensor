@@ -1,0 +1,17 @@
+partdown 3
+part "Pipe of the probe head" {
+  bought
+  designation "uPVC pressure pipe, 40 mm outside, about 36 mm inside, cut to {length:mm}"
+  material "uPVC" (density: 1400 kg/m3)
+  color "#d9dde0"
+  param od = 40 mm in 38..43 mm "Outside diameter"
+  param bore = 36 mm in 32..38 mm "Inside diameter"
+  param length = 100 mm in 90..160 mm "Length"
+  sketch plan on xy { ring = circle(d: od) - circle(d: bore) }
+  tube_body = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  // The point of a 90 degree V that holds the pipe, seen from its foot. It opens toward -y
+  param held_at = 25 mm in 0..60 mm "Holder's lower edge above the pipe's foot"
+  frame vee = place(origin: [0, od / 2 * sqrt(2), held_at], z: [0, 0, 1], x: [1, 0, 0])
+}

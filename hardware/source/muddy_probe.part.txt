@@ -1,0 +1,16 @@
+partdown 3
+part "Probe for muddy water" {
+  bought
+  designation "Turbidity probe of the SEN0189 or TSW-20M kind, 5 V"
+  mass 15 g
+  color "#3a4b57"
+  // rough: sellers don't give a drawing. Only the principle is right: a round body with two prongs
+  param d = 26.6 mm in 16..29 mm "Body diameter"
+  sketch body_plan on xy(-1 mm) { disc = circle(d: d) }
+  body = extrude(body_plan, 17 mm)
+  sketch prong_plan on xy(-1 mm) { prongs = repeat(rect(7 mm, 9 mm, corner: 2 mm), at: [[-7.5 mm, 0], [7.5 mm, 0]]) }
+  prongs = extrude(prong_plan, 17 mm, down: true)
+  sketch plug_plan on body.top { plug = rect(10 mm, 6 mm) }
+  plug = extrude(plug_plan, 8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

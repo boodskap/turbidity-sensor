@@ -1,0 +1,12 @@
+partdown 3
+part "Probe's own small board" {
+  bought
+  designation "The board that comes with the probe, 38 x 28 x 10 mm, its switch at A"
+  mass 7 g
+  color "#1f4f8a"
+  sketch plan on yz { plate = rect(28 mm, 38 mm, center: [0, 19 mm]) }
+  plate = extrude(plan, 1.6 mm)
+  sketch parts_plan on plate.end { parts = repeat(rect(8 mm, 6 mm), at: [[-6 mm, 5 mm], [-6 mm, 32 mm], [6 mm, 18 mm]]) }
+  parts = extrude(parts_plan, 7 mm)
+  frame foot = place(origin: [4 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

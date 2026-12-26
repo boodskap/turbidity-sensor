@@ -1,0 +1,12 @@
+partdown 3
+part "Cable to the probe" {
+  bought
+  designation "Outdoor cable, 4 cores, round, 5 to 8 mm across, up to 5 m"
+  mass 250 g
+  color "#2b2d2f"
+  // rough: drawn short. The jacket ends just above the case's gland
+  param down_to = -170 mm in -400..-60 mm "Lower end"
+  param out_y = -37 mm in -80..20 mm "Probe's middle"
+  run = tube(along: [[0, 0, 0], [0, 0, -62 mm], [0, out_y, -100 mm], [0, out_y, down_to]], d: 7 mm, bend: 14 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

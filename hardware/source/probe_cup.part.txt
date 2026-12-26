@@ -1,0 +1,40 @@
+partdown 3
+part "Probe cup" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#2f3338"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+  // rough: sellers don't give the probe's size. Measure yours, and set this
+  param probe_d = 27 mm in 16..29 mm "Hole for the probe's round body"
+  param pipe_bore = 36 mm in 32..38 mm "Inside diameter of the pipe"
+  param pipe_od = 40 mm in 38..43 mm "Outside diameter of the pipe"
+  param shade = 32 mm in 24..45 mm "Length of the light shade"
+  let floor_t = 5 mm
+  let spigot = 10 mm
+  let wall = 2.8 mm
+
+  // Light shade round the two prongs. It is open below, and prints standing on its open end
+  sketch shade_plan on xy { ring = circle(d: pipe_od) - circle(d: pipe_od - 2 * wall) }
+  shade_ring = extrude(shade_plan, shade, down: true)
+  // Floor that the pipe stands on
+  sketch floor_plan on xy { disc = circle(d: pipe_od) }
+  floor_disc = extrude(floor_plan, floor_t)
+  // A slope under the floor's rim, so that it prints without supports
+  let rim = pipe_od / 2 - wall
+  sketch slope_plan on xz { slope = polygon([[probe_d / 2, 1 mm], [rim + 1 mm, 1 mm], [rim + 1 mm, -(rim - probe_d / 2)], [rim, -(rim - probe_d / 2)], [probe_d / 2, 0]]) }
+  slope = revolve(slope_plan, axis: y)
+  // Spigot inside the pipe. With the floor it makes the cup for the epoxy, which is the real seal
+  sketch spigot_plan on xy(floor_t) { ring = circle(d: pipe_bore - 0.5 mm) - circle(d: pipe_bore - 4.1 mm) }
+  spigot_ring = extrude(spigot_plan, spigot)
+  // The probe comes through from above
+  probe_hole = hole(floor_disc.top, at: [0, 0], d: probe_d)
+  // Windows right under the floor let air bubbles out and water through
+  sketch window_plan on xz { windows = slot(from: [-5 mm, -8 mm], to: [5 mm, -8 mm], width: 6 mm) }
+  windows = cut(window_plan)
+  sketch window_plan_2 on yz { windows = slot(from: [-5 mm, -8 mm], to: [5 mm, -8 mm], width: 6 mm) }
+  windows_2 = cut(window_plan_2)
+
+  frame pipe_seat = place(origin: [0, 0, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame probe_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -shade], z: [0, 0, -1])
+}
